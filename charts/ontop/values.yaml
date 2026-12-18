@@ -84,6 +84,12 @@ livenessProbe:
   timeoutSeconds: 2
   failureThreshold: 3
 
+# Helm connection-test Pod deadline (seconds). Besides Ontop startup it must
+# cover a cold pull of the endpoint image - large dataset images (e.g. TiVA,
+# ~1.3 GB) outlasted the previous hardcoded 60 s before the Service answered.
+test:
+  timeoutSeconds: 900
+
 strategy:
   type: RollingUpdate
   rollingUpdate:
