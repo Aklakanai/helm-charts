@@ -36,13 +36,15 @@ requires a repository and either a tag or digest.
 | `env` | String-valued Ontop environment overrides |
 | `resources`, `tmp.sizeLimit` | CPU, memory and ephemeral storage |
 | `startupProbe`, `readinessProbe`, `livenessProbe` | Health checks |
+| `test.timeoutSeconds` | Helm connection-test Pod deadline; default 900 s |
 | `podSecurityContext`, `securityContext` | Runtime permissions |
 | `strategy` | `RollingUpdate` or `Recreate` |
 | `nodeSelector`, `tolerations`, `affinity` | Placement |
 
 Readiness sends `ASK {}`; startup and liveness use TCP. `helm test` queries the
-Service with the selected endpoint image. Kubernetes does not use the image's
-Docker healthcheck.
+Service with the selected endpoint image; its Pod deadline (`test.timeoutSeconds`,
+default 900 s) covers Ontop startup plus cold pulls of large dataset images.
+Kubernetes does not use the image's Docker healthcheck.
 
 Defaults allow a 128–512 MiB JVM heap, a 2Gi pod memory limit and 1Gi `/tmp`.
 DuckDB allocates additional native memory. These are starting values, not

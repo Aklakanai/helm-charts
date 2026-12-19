@@ -20,6 +20,7 @@
     "startupProbe",
     "readinessProbe",
     "livenessProbe",
+    "test",
     "strategy",
     "minReadySeconds",
     "terminationGracePeriodSeconds",
@@ -251,6 +252,9 @@
       "type": "object"
     },
     "livenessProbe": {
+      "type": "object"
+    },
+    "test": {
       "type": "object"
     },
     "strategy": {
